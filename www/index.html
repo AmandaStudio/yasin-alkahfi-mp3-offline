@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Yasin &amp; Al Kahfi Offline</title>
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    :root {
+      --purple-bar: #5B189A;
+      --sage-header: #6B8E83;
+      --sage-dark: #4E6E64;
+      --sage-pill: #5F7E74;
+      --bg-light: #F7F8FA;
+      --text-dark: #1E293B;
+      --text-latin: #2E6F5E;
+      --text-trans: #334155;
+      --border-soft: #E2E8F0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+    }
+
+    /* Slot Banner AdMob / Amazon di Atas (Rapi & Tidak Menutupi Tombol) */
+    .top-ad-slot {
+      width: 100%;
+      min-height: 52px;
+      background: #111827;
+      color: #E5E7EB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.74rem;
+      border-bottom: 1px solid #374151;
+      position: sticky;
+      top: 0;
+      z-index: 80;
+    }
+
+    /* ==========================================
+       HALAMAN 1: BERANDA (PERSIS GAMBAR 2)
+       ========================================== */
+    .home-topbar {
+      background-color: var(--purple-bar);
+      color: #FFFFFF;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(91, 24, 154, 0.25);
+    }
+
+    .home-topbar h1 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .icon-btn-clear {
+      background: none;
+      border: none;
+      color: #FFFFFF;
+      font-size: 1.2rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .home-container {
+      padding: 16px;
+      max-width: 540px;
+      margin: 0 auto 40px;
+    }
+
+    /* Kartu Hero Gradasi Ungu-Biru */
+    .hero-banner {
+      background: linear-gradient(135deg, #6A1B9A 0%, #3949AB 50%, #1E40AF 100%);
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(57, 73, 171, 0.28);
+      margin-bottom: 22px;
+    }
+
+    .hero-banner h2 {
+      margin: 0 0 4px 0;
+      font-size: 1.32rem;
+      font-weight: 800;
+    }
+
+    .hero-banner .sub-offline {
+      font-size: 0.92rem;
+      opacity: 0.92;
+      margin-bottom: 8px;
+    }
+
+    .hero-banner .sub-mp3 {
+      font-size: 0.8rem;
+      color: #E0E7FF;
+      margin-bottom: 12px;
+    }
+
+    .hero-list-box {
+      display: inline-block;
+      text-align: left;
+      font-size: 0.76rem;
+      line-height: 1.6;
+      color: #F8FAFC;
+    }
+
+    .section-heading {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #1E293B;
+      letter-spacing: 0.03em;
+      margin: 0 0 12px 2px;
+      text-transform: uppercase;
+    }
+
+    /* Grid 2 Kolom Kartu Surat Pilihan */
+    .surah-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .surah-card {
+      border-radius: 16px;
+      padding: 18px 12px;
+      text-align: center;
+      color: #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      transition: transform 0.12s ease;
+    }
+
+    .surah-card:active { transform: scale(0.97); }
+
+    .grad-waqiah { background: linear-gradient(135deg, #11998E 0%, #0D9488 100%); }
+    .grad-rahman { background: linear-gradient(135deg, #4F46E5 0%, #DB2777 100%); }
+    .grad-mulk   { background: linear-gradient(135deg, #4338CA 0%, #7E22CE 100%); }
+    .grad-kahfi  { background: linear-gradient(135deg, #0D9488 0%, #059669 100%); }
+
+    .card-arabic {
+      font-family: "Amiri", serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .card-latin {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .card-meta {
+      font-size: 0.68rem;
+      opacity: 0.9;
+    }
+
+    /* Kartu Besar Yasin (Oranye-Merah di Bawah) */
+    .yasin-featured-card {
+      background: linear-gradient(135deg, #D97706 0%, #DC2626 100%);
+      border-radius: 16px;
+      padding: 18px 20px;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.25);
+      margin-bottom: 18px;
+    }
+
+    .yasin-left {
+      flex: 1;
+      text-align: center;
+      border-right: 1px solid rgba(255, 255, 255, 0.28);
+      padding-right: 14px;
+    }
+
+    .yasin-right {
+      flex: 1;
+      padding-left: 16px;
+      text-align: center;
+    }
+
+    .btn-baca-white {
+      display: inline-block;
+      background: #FFFFFF;
+      color: #DC2626;
+      font-weight: 800;
+      font-size: 0.74rem;
+      padding: 5px 22px;
+      border-radius: 20px;
+      margin-top: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    /* ==========================================
+       HALAMAN 2: BACA SURAT (PERSIS GAMBAR 1 & 3)
+       ========================================== */
+    .reader-header {
+      background-color: var(--sage-header);
+      color: #FFFFFF;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 52px;
+      z-index: 60;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+
+    .reader-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .reader-tools {
+      display: flex;
+      gap: 6px;
+    }
+
+    .tool-square-btn {
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #FFFFFF;
+      border-radius: 6px;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .reader-body {
+      background: #FFFFFF;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 16px 115px;
+      min-height: 100vh;
+    }
+
+    /* Tombol Tutup Latin / Munculkan Latin */
+    .latin-toggle-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn-latin-pill {
+      background-color: var(--sage-pill);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      opacity: 0.75;
+    }
+
+    .btn-latin-pill.active {
+      background-color: var(--sage-dark);
+      opacity: 1;
+      box-shadow: 0 2px 6px rgba(78, 110, 100, 0.35);
+    }
+
+    /* Kotak Basmalah */
+    .basmalah-box {
+      background: #EFEFEF;
+      border-radius: 24px;
+      padding: 10px 16px;
+      text-align: center;
+      font-family: "Amiri", serif;
+      font-size: 1.55rem;
+      color: #1E293B;
+      margin-bottom: 18px;
+    }
+
+    /* Baris Ayat */
+    .ayah-item {
+      padding: 14px 0;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .ayah-arabic {
+      font-family: "Amiri", serif;
+      font-size: 1.75rem;
+      line-height: 2.15;
+      text-align: right;
+      direction: rtl;
+      color: #0F172A;
+      margin-bottom: 8px;
+    }
+
+    .ayah-num-ornament {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border: 1.5px solid #B45309;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      color: #92400E;
+      margin-right: 6px;
+      vertical-align: middle;
+      font-family: sans-serif;
+    }
+
+    .ayah-latin {
+      font-size: 0.88rem;
+      font-style: italic;
+      color: var(--text-latin);
+      line-height: 1.5;
+      margin-bottom: 4px;
+    }
+
+    .ayah-trans {
+      font-size: 0.9rem;
+      color: var(--text-trans);
+      line-height: 1.55;
+    }
+
+    /* Bilah Audio Player & Tombol A- / A+ Melayang di Bawah */
+    .floating-player-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(107, 142, 131, 0.96), rgba(107, 142, 131, 0.88));
+      padding: 8px 12px 10px;
+      z-index: 70;
+      box-shadow: 0 -3px 12px rgba(0,0,0,0.15);
+    }
+
+    .player-controls-row {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .font-size-btn {
+      background: #4E6E64;
+      color: #FFFFFF;
+      border: 1.5px solid #FFFFFF;
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .audio-pill-box {
+      flex: 1;
+      background: #F1F5F9;
+      border-radius: 24px;
+      padding: 4px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 38px;
+    }
+
+    .play-pause-btn {
+      background: none;
+      border: none;
+      font-size: 1rem;
+      color: #0F172A;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+
+    .time-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #334155;
+      white-space: nowrap;
+    }
+
+    .audio-slider {
+      flex: 1;
+      accent-color: #0F172A;
+      height: 4px;
+    }
+
+    .dev-credit-footer {
+      text-align: center;
+      font-size: 0.72rem;
+      color: #FFFFFF;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    /* Modal Info Pengembang & Kebijakan Privasi */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 18px;
+      max-width: 440px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      font-size: 0.86rem;
+      line-height: 1.6;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- Slot Iklan Banner AdMob / Amazon di Paling Atas (Rapi & Aman Kebijakan) -->
+  <div class="top-ad-slot" id="ad-banner-top">
+    <div id="amazon-ad-banner-top" style="width:100%; text-align:center;">
+      <!-- Tempelkan skrip / tag div Amazon Publisher Services (APS) atau AdMob Banner 320x50 di sini -->
+      Ruang Iklan Banner AdMob / Amazon (320×50)
+    </div>
+  </div>
+
+  <!-- ==========================================
+       HALAMAN 1: BERANDA (PERSIS GAMBAR 2)
+       ========================================== -->
+  <div id="homeView">
+    <div class="home-topbar">
+      <h1>Yasin &amp; Al Kahfi Offline</h1>
+      <div>
+        <button class="icon-btn-clear" onclick="openDevModal()" title="Info Pengembang">👨‍💻</button>
+        <button class="icon-btn-clear" onclick="shareApp()" title="Bagikan Aplikasi">🔗</button>
+      </div>
+    </div>
+
+    <div class="home-container">
+      <!-- Kartu Hero Ungu-Biru -->
+      <div class="hero-banner">
+        <h2>Yasin &amp; Al Kahfi</h2>
+        <div class="sub-offline">Offline</div>
+        <div class="sub-mp3">MP3 + Terjemah Lengkap</div>
+        <div class="hero-list-box">
+          <div>📚 <strong>Berisi 5 Surat Pilihan:</strong></div>
+          <div>• Yasin &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;• Al Waqiah &nbsp;&nbsp;• Ar Rahman</div>
+          <div>• Al Mulk &nbsp;&nbsp;&nbsp;• Al Kahfi</div>
+        </div>
+      </div>
+
+      <h3 class="section-heading">SURAT PILIHAN</h3>
+
+      <!-- Grid 4 Surat (Al Waqiah, Ar Rahman, Al Mulk, Al Kahfi) -->
+      <div class="surah-grid">
+        <div class="surah-card grad-waqiah" onclick="openSurah('waqiah')">
+          <div class="card-arabic">الواقعة</div>
+          <div class="card-latin">Al Waqiah</div>
+          <div class="card-meta">🎧 MP3 + Terjemah</div>
+        </div>
+
+        <div class="surah-card grad-rahman" onclick="openSurah('rahman')">
+          <div class="card-arabic">الرحمن</div>
+          <div class="card-latin">Ar Rahman</div>
+          <div class="card-meta">🎧 MP3 + Terjemah</div>
+        </div>
+
+        <div class="surah-card grad-mulk" onclick="openSurah('mulk')">
+          <div class="card-arabic">الملك</div>
+          <div class="card-latin">Al Mulk</div>
+          <div class="card-meta">🎧 MP3 + Terjemah</div>
+        </div>
+
+        <div class="surah-card grad-kahfi" onclick="openSurah('kahfi')">
+          <div class="card-arabic">الكهف</div>
+          <div class="card-latin">Al Kahfi</div>
+          <div class="card-meta">🎧 MP3 + Terjemah</div>
+        </div>
+      </div>
+
+      <!-- Kartu Besar Yasin di Bagian Bawah -->
+      <div class="yasin-featured-card" onclick="openSurah('yasin')">
+        <div class="yasin-left">
+          <div class="card-arabic" style="font-size:2rem; margin-bottom:2px;">يس</div>
+          <div class="card-latin" style="font-size:1rem;">Yasin</div>
+        </div>
+        <div class="yasin-right">
+          <div style="font-size:0.74rem; line-height:1.5;">
+            🎧 MP3 + Terjemah<br />
+            📖 Full Offline
+          </div>
+          <span class="btn-baca-white">BACA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       HALAMAN 2: BACA SURAT (PERSIS GAMBAR 1 & 3)
+       ========================================== -->
+  <div id="readerView" class="hidden">
+    <div class="reader-header">
+      <button class="icon-btn-clear" onclick="goHome()" style="font-size:1.25rem;">&larr;</button>
+      <h2 class="reader-title" id="readerSurahTitle">SURAT YASIN (83)</h2>
+      <div class="reader-tools">
+        <button class="tool-square-btn" onclick="goHome()" title="Beranda">🏠</button>
+        <button class="tool-square-btn" onclick="shareApp()" title="Bagikan">🔗</button>
+      </div>
+    </div>
+
+    <div class="reader-body">
+      <!-- Tombol Tutup Latin / Munculkan Latin -->
+      <div class="latin-toggle-row">
+        <button class="btn-latin-pill" id="btnHideLatin" onclick="toggleLatin(false)">Tutup Latin</button>
+        <button class="btn-latin-pill active" id="btnShowLatin" onclick="toggleLatin(true)">Munculkan Latin</button>
+      </div>
+
+      <!-- Pembatas Basmalah -->
+      <div class="basmalah-box">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+
+      <!-- Daftar Ayat -->
+      <div id="ayahListContainer"></div>
+    </div>
+
+    <!-- Bilah Pemutar Audio MP3 & Tombol A- / A+ Melayang -->
+    <div class="floating-player-bar">
+      <div class="player-controls-row">
+        <button class="font-size-btn" onclick="changeFontSize(-2)" title="Perkecil Huruf">A-</button>
+
+        <div class="audio-pill-box">
+          <button class="play-pause-btn" id="playPauseBtn" onclick="toggleAudio()">▶</button>
+          <span class="time-label" id="audioTimeLabel">0:00 / 0:00</span>
+          <input type="range" class="audio-slider" id="audioSeekSlider" value="0" min="0" max="100" oninput="seekAudio()" />
+        </div>
+
+        <button class="font-size-btn" onclick="changeFontSize(2)" title="Perbesar Huruf">A+</button>
+      </div>
+      <div class="dev-credit-footer">@ Amanda Studio Digital</div>
+    </div>
+  </div>
+
+  <!-- MODAL INFORMASI PENGEMBANG & KEBIJAKAN PRIVASI -->
+  <div class="modal-overlay hidden" id="devModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0; font-size:1.05rem; color:#5B189A;">👨‍💻 Informasi Pengembang</h3>
+        <button onclick="closeDevModal()" style="background:none; border:none; font-size:1.25rem; cursor:pointer;">✕</button>
+      </div>
+      <p style="margin-top:0;">
+        <strong>Aplikasi:</strong> Yasin &amp; Al Kahfi Offline (MP3 + Terjemah)<br />
+        <strong>Pengembang:</strong> Amanda Studio Digital<br />
+        <strong>Situs Resmi:</strong> apkandroid.web.id<br />
+        <strong>Email Dukungan:</strong> support@apkandroid.web.id
+      </p>
+      <h4 style="margin:12px 0 6px; color:#0F172A;">🔒 Kebijakan Privasi (AdMob &amp; Amazon Appstore)</h4>
+      <p style="margin:0; color:#475569;">
+        Aplikasi ini tidak mengumpulkan data pribadi pengguna. Seluruh teks bacaan Al-Qur'an, transliterasi Latin, dan terjemahan bahasa Indonesia dapat dibaca secara luring (<em>offline</em>). Layanan iklan <strong>Google AdMob</strong> dan <strong>Amazon Publisher Services</strong> digunakan untuk mendukung pemeliharaan aplikasi gratis.
+      </p>
+    </div>
+  </div>
+  <audio id="surahAudioPlayer" preload="metadata"></audio>
+
+  <script>
+    // ==========================================
+    // 1. DATABASE 5 SURAT PILIHAN (ARAB, LATIN, TERJEMAH & AUDIO MP3)
+    // ==========================================
+    // Catatan: Audio MP3 dapat menggunakan file lokal (audio/yasin.mp3) atau URL murottal resmi
+    const surahDatabase = {
+      yasin: {
+        title: "SURAT YASIN (83)",
+        audioSrc: "https://quranicaudio.com",
+        ayahs: [
+          { n: 1, ar: "يٰسۤ ۚ", lat: "yā sīn", id: "Ya Sin." },
+          { n: 2, ar: "وَالْقُرْاٰنِ الْحَكِيْمِۙ", lat: "wal-qur'ānil-ḥakīm", id: "Demi Al-Qur'an yang penuh hikmah," },
+          { n: 3, ar: "اِنَّكَ لَمِنَ الْمُرْسَلِيْنَۙ", lat: "innaka laminal-mursalīn", id: "sungguh, engkau (Muhammad) adalah salah seorang dari rasul-rasul," },
+          { n: 4, ar: "عَلٰى صِرَاطٍ مُّسْتَقِيْمٍۗ", lat: "'alā ṣirāṭim mustaqīm", id: "(yang berada) di atas jalan yang lurus," },
+          { n: 5, ar: "تَنْزِيْلَ الْعَزِيْزِ الرَّحِيْمِۙ", lat: "tanzīlal-'azīzir-raḥīm", id: "(sebagai wahyu) yang diturunkan oleh (Allah) Yang Mahaperkasa, Maha Penyayang," },
+          { n: 6, ar: "لِتُنْذِرَ قَوْمًا مَّآ اُنْذِرَ اٰبَاۤؤُهُمْ فَهُمْ غٰفِلُوْنَ", lat: "litunżira qaumam mā unżira ābā'uhum fa hum gāfilūn", id: "agar engkau memberi peringatan kepada suatu kaum yang nenek moyangnya belum pernah diberi peringatan, karena itu mereka lalai." },
+          { n: 7, ar: "لَقَدْ حَقَّ الْقَوْلُ عَلٰىٓ اَكْثَرِهِمْ فَهُمْ لَا يُؤْمِنُوْنَ", lat: "laqad ḥaqqal-qaulu 'alā akṡarihim fa hum lā yu'minūn", id: "Sungguh, pasti berlaku perkataan (ketentuan Allah) terhadap kebanyakan mereka, karena mereka tidak beriman." },
+          { n: 8, ar: "اِنَّا جَعَلْنَا فِيْٓ اَعْنَاقِهِمْ اَغْلٰلًا فَهِيَ اِلَى الْاَذْقَانِ فَهُمْ مُّقْمَحُوْنَ", lat: "innā ja'alnā fī a'nāqihim aglālan fa hiya ilal-ażqāni fa hum muqmaḥūn", id: "Sungguh, Kami telah memasang belenggu di leher mereka, lalu tangan mereka (diangkat) ke dagu, karena itu mereka tertengadah." },
+          { n: 9, ar: "وَجَعَلْنَا مِنْۢ بَيْنِ اَيْدِيْهِمْ سَدًّا وَّمِنْ خَلْفِهِمْ سَدًّا فَاَغْشَيْنٰهُمْ فَهُمْ لَا يُبْصِرُوْنَ", lat: "wa ja'alnā mim baini aidīhim saddaw wa min khalfihim saddan fa agsyaināhum fa hum lā yubṣirūn", id: "Dan Kami jadikan di hadapan mereka sekat (dinding) dan di belakang mereka juga sekat, dan Kami tutup (mata) mereka sehingga mereka tidak dapat melihat." },
+          { n: 10, ar: "وَسَوَاۤءٌ عَلَيْهِمْ ءَاَنْذَرْتَهُمْ اَمْ لَمْ تُنْذِرْهُمْ لَا يُؤْمِنُوْنَ", lat: "wa sawā'un 'alaihim a anżartahum am lam tunżir-hum lā yu'minūn", id: "Dan sama saja bagi mereka, apakah engkau memberi peringatan kepada mereka atau engkau tidak memberi peringatan kepada mereka, mereka tidak akan beriman juga." }
+        ]
+      },
+      waqiah: {
+        title: "AL-WAQI'AH (96)",
+        audioSrc: "https://quranicaudio.com",
+        ayahs: [
+          { n: 1, ar: "اِذَا وَقَعَتِ الْوَاقِعَةُۙ", lat: "iżā waqa'atil-wāqi'ah", id: "Apabila terjadi hari Kiamat," },
+          { n: 2, ar: "لَيْسَ لِوَقْعَتِهَا كَاذِبَةٌ ۘ", lat: "laisa liwaq'atihā kāżibah", id: "terjadinya tidak dapat dustakan (disangkal)." },
+          { n: 3, ar: "خَافِضَةٌ رَّافِعَةٌ", lat: "khāfiḍatur rāfi'ah", id: "(Kejadian itu) merendahkan (satu golongan) dan meninggikan (golongan yang lain)." },
+          { n: 4, ar: "اِذَا رُجَّتِ الْاَرْضُ رَجًّاۙ", lat: "iżā rujjatil-arḍu rajjā", id: "Apabila bumi diguncangkan sedahsyat-dahsyatnya," },
+          { n: 5, ar: "وَّبُسَّتِ الْجِبَالُ بَسًّاۙ", lat: "wa bussatil-jibālu bassā", id: "dan gunung-gunung dihancurluluhkan sehancur-hancurnya," }
+        ]
+      },
+      rahman: {
+        title: "AR-RAHMAN (78)",
+        audioSrc: "https://quranicaudio.com",
+        ayahs: [
+          { n: 1, ar: "اَلرَّحْمٰنُۙ", lat: "ar-raḥmān", id: "(Allah) Yang Maha Pengasih," },
+          { n: 2, ar: "عَلَّمَ الْقُرْاٰنَۗ", lat: "'allamal-qur'ān", id: "Yang telah mengajarkan Al-Qur'an." },
+          { n: 3, ar: "خَلَقَ الْاِنْسَانَۙ", lat: "khalaqal-insān", id: "Dia menciptakan manusia," },
+          { n: 4, ar: "عَلَّمَهُ الْبَيَانَ", lat: "'allamahul-bayān", id: "mengajarnya pandai berbicara." }
+        ]
+      },
+      mulk: {
+        title: "AL-MULK (30)",
+        audioSrc: "https://quranicaudio.com",
+        ayahs: [
+          { n: 1, ar: "تَبٰرَكَ الَّذِيْ بِيَدِهِ الْمُلْكُۖ وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيْرٌۙ", lat: "tabārakallażī biyadihil-mulku wa huwa 'alā kulli syai'ing qadīr", id: "Mahasuci Allah yang menguasai (segala) kerajaan, dan Dia Mahakuasa atas segala sesuatu." },
+          { n: 2, ar: "ۨالَّذِيْ خَلَقَ الْمَوْتَ وَالْحَيٰوةَ لِيَبْلُوَكُمْ اَيُّكُمْ اَحْسَنُ عَمَلًاۗ وَهُوَ الْعَزِيْزُ الْغَفُوْرُۙ", lat: "allażī khalaqal-mauta wal-ḥayāta liyabluwakum ayyukum aḥsanu 'amalā, wa huwal-'azīzul-gafūr", id: "Yang menciptakan mati dan hidup, untuk menguji kamu, siapa di antara kamu yang lebih baik amalnya. Dan Dia Mahaperkasa, Maha Pengampun." }
+        ]
+      },
+      kahfi: {
+        title: "SURAT AL-KAHFI (110)",
+        audioSrc: "https://quranicaudio.com",
+        ayahs: [
+          { n: 1, ar: "اَلْحَمْدُ لِلّٰهِ الَّذِيْٓ اَنْزَلَ عَلٰى عَبْدِهِ الْكِتٰبَ وَلَمْ يَجْعَلْ لَّهٗ عِوَجًا ۜ", lat: "al-ḥamdu lillāhillażī anzala 'alā 'abdihil-kitāba wa lam yaj'al lahū 'iwajā", id: "Segala puji bagi Allah yang telah menurunkan Kitab (Al-Qur'an) kepada hamba-Nya dan Dia tidak menjadikannya bengkok;" },
+          { n: 2, ar: "قَيِّمًا لِّيُنْذِرَ بَأْسًا شَدِيْدًا مِّنْ لَّدُنْهُ وَيُبَشِّرَ الْمُؤْمِنِيْنَ الَّذِيْنَ يَعْمَلُوْنَ الصّٰلِحٰتِ اَنَّ لَهُمْ اَجْرًا حَسَنًاۙ", lat: "qayyimal liyunżira ba'san syadīdam mil ladun-hu wa yubasysyiral-mu'minīnallażīna ya'malūnaṣ-ṣāliḥāti anna lahum ajran ḥasanā", id: "sebagai bimbingan yang lurus, untuk memperingatkan akan siksa yang sangat pedih dari sisi-Nya dan memberikan kabar gembira kepada orang-orang mukmin yang mengerjakan kebajikan bahwa mereka akan mendapat balasan yang baik," },
+          { n: 3, ar: "مَّاكِثِيْنَ فِيْهِ اَبَدًاۙ", lat: "mākiṡīna fīhi abadā", id: "mereka kekal di dalam-Nya untuk selama-lamanya." }
+        ]
+      }
+    };
+
+    // ==========================================
+    // 2. LOGIKA NAVIGASI, LATIN & UKURAN HURUF (A- / A+)
+    // ==========================================
+    let showLatinState = true;
+    let currentArabicSize = 1.75; // rem
+    let currentTextSize = 0.90;   // rem
+    const audioEl = document.getElementById("surahAudioPlayer");
+
+    function openSurah(key) {
+      const data = surahDatabase[key];
+      if (!data) return;
+
+      document.getElementById("readerSurahTitle").textContent = data.title;
+      const listContainer = document.getElementById("ayahListContainer");
+
+      listContainer.innerHTML = data.ayahs.map(item => `
+        <div class="ayah-item">
+          <div class="ayah-arabic" style="font-size:${currentArabicSize}rem;">
+            ${item.ar} <span class="ayah-num-ornament">${item.n}</span>
+          </div>
+          <div class="ayah-latin ${showLatinState ? '' : 'hidden'}" style="font-size:${currentTextSize}rem;">
+            ${item.n}. ${item.lat}
+          </div>
+          <div class="ayah-trans" style="font-size:${currentTextSize}rem;">
+            ${item.n}. ${item.id}
+          </div>
+        </div>
+      `).join("");
+
+      // Reset & muat audio MP3 surat
+      audioEl.pause();
+      audioEl.src = data.audioSrc;
+      document.getElementById("playPauseBtn").textContent = "▶";
+      document.getElementById("audioTimeLabel").textContent = "0:00 / 0:00";
+      document.getElementById("audioSeekSlider").value = 0;
+
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("readerView").classList.remove("hidden");
+      window.scrollTo(0, 0);
+    }
+
+    function goHome() {
+      audioEl.pause();
+      document.getElementById("playPauseBtn").textContent = "▶";
+      document.getElementById("readerView").classList.add("hidden");
+      document.getElementById("homeView").classList.remove("hidden");
+      triggerInterstitialAd(); // Pemicu alami Interstitial AdMob/Amazon saat kembali ke beranda
+    }
+
+    function toggleLatin(show) {
+      showLatinState = show;
+      document.getElementById("btnShowLatin").classList.toggle("active", show);
+      document.getElementById("btnHideLatin").classList.toggle("active", !show);
+      document.querySelectorAll(".ayah-latin").forEach(el => {
+        el.classList.toggle("hidden", !show);
+      });
+    }
+
+    function changeFontSize(step) {
+      currentArabicSize = Math.min(2.6, Math.max(1.3, currentArabicSize + (step * 0.12)));
+      currentTextSize = Math.min(1.35, Math.max(0.75, currentTextSize + (step * 0.05)));
+
+      document.querySelectorAll(".ayah-arabic").forEach(el => {
+        el.style.fontSize = currentArabicSize + "rem";
+      });
+      document.querySelectorAll(".ayah-latin, .ayah-trans").forEach(el => {
+        el.style.fontSize = currentTextSize + "rem";
+      });
+    }
+
+    // ==========================================
+    // 3. PEMUTAR AUDIO MP3
+    // ==========================================
+    function formatTime(sec) {
+      if (isNaN(sec)) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? "0" + s : s}`;
+    }
+
+    function toggleAudio() {
+      if (audioEl.paused) {
+        audioEl.play().then(() => {
+          document.getElementById("playPauseBtn").textContent = "⏸";
+        }).catch(() => {
+          alert("Pastikan koneksi internet aktif untuk streaming MP3, atau simpan file MP3 ke folder www/audio/.");
+        });
+      } else {
+        audioEl.pause();
+        document.getElementById("playPauseBtn").textContent = "▶";
+      }
+    }
+
+    audioEl.addEventListener("timeupdate", () => {
+      const cur = audioEl.currentTime;
+      const dur = audioEl.duration || 0;
+      document.getElementById("audioTimeLabel").textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+      if (dur > 0) {
+        document.getElementById("audioSeekSlider").value = (cur / dur) * 100;
+      }
+    });
+
+    audioEl.addEventListener("ended", () => {
+      document.getElementById("playPauseBtn").textContent = "▶";
+    });
+
+    function seekAudio() {
+      const dur = audioEl.duration || 0;
+      const pct = document.getElementById("audioSeekSlider").value;
+      if (dur > 0) {
+        audioEl.currentTime = (pct / 100) * dur;
+      }
+    }
+
+    // ==========================================
+    // 4. MODAL PENGEMBANG, BAGIKAN & HOOK ADMOB / AMAZON
+    // ==========================================
+    function openDevModal() {
+      document.getElementById("devModal").classList.remove("hidden");
+    }
+
+    function closeDevModal() {
+      document.getElementById("devModal").classList.add("hidden");
+    }
+
+    function shareApp() {
+      const shareText = "Baca & dengarkan Surat Yasin, Al-Kahfi, Al-Waqi'ah, Ar-Rahman, dan Al-Mulk lengkap dengan Latin & Terjemahan di aplikasi Yasin & Al Kahfi Offline: https://apkandroid.web.id";
+      if (navigator.share) {
+        navigator.share({ title: "Yasin & Al Kahfi Offline", text: shareText });
+      } else {
+        window.open("https://wa.me" + encodeURIComponent(shareText), "_blank");
+      }
+    }
+
+    const QURAN_AD_CONFIG = {
+      amazonAppKey: "GANTI_DENGAN_AMAZON_APP_KEY_ANDA",
+      admobBannerId: "ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX",
+      admobInterstitialId: "ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY"
+    };
+
+    async function initQuranAds() {
+      try {
+        if (window.apstag) {
+          window.apstag.init({ pubID: QURAN_AD_CONFIG.amazonAppKey, adServer: "googletag" });
+        }
+        if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob) {
+          const { AdMob } = window.Capacitor.Plugins;
+          await AdMob.initialize({ requestTrackingAuthorization: true, initializeForTesting: false });
+          await AdMob.showBanner({
+            adId: QURAN_AD_CONFIG.admobBannerId,
+            adSize: "BANNER",
+            position: "TOP_CENTER",
+            margin: 0
+          });
+        }
+      } catch (e) {
+        console.log("Mode pratinjau web aktif:", e);
+      }
+    }
+
+    async function triggerInterstitialAd() {
+      try {
+        if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob) {
+          const { AdMob } = window.Capacitor.Plugins;
+          await AdMob.prepareInterstitial({ adId: QURAN_AD_CONFIG.admobInterstitialId });
+          await AdMob.showInterstitial();
+        }
+      } catch (e) {
+        console.log("Interstitial dilewati:", e);
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", initQuranAds);
+  </script>
+</body>
+</html>
