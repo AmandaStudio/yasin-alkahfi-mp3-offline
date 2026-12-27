@@ -594,63 +594,49 @@
   </div>
   <audio id="surahAudioPlayer" preload="metadata"></audio>
 
+    <script src="data/quran_offline.js"></script>
   <script>
-    // ==========================================
-    // 1. KONFIGURASI 5 SURAT PILIHAN (OTOMATIS DARI FOLDER www/data/)
-    // ==========================================
     const surahConfig = {
       yasin: {
         title: "SURAT YASIN (83)",
-        jsonFile: "data/yasin.json",
-        audioSrc: "https://quranicaudio.com"
+        audioSrc: "https://mp3quran.net"
       },
       waqiah: {
         title: "AL-WAQI'AH (96)",
-        jsonFile: "data/waqiah.json",
-        audioSrc: "https://quranicaudio.com"
+        audioSrc: "https://mp3quran.net"
       },
       rahman: {
         title: "AR-RAHMAN (78)",
-        jsonFile: "data/rahman.json",
-        audioSrc: "https://quranicaudio.com"
+        audioSrc: "https://mp3quran.net"
       },
       mulk: {
         title: "AL-MULK (30)",
-        jsonFile: "data/mulk.json",
-        audioSrc: "https://quranicaudio.com"
+        audioSrc: "https://mp3quran.net"
       },
       kahfi: {
         title: "SURAT AL-KAHFI (110)",
-        jsonFile: "data/kahfi.json",
-        audioSrc: "https://quranicaudio.com"
+        audioSrc: "https://mp3quran.net"
       }
     };
 
-    // ==========================================
-    // 2. LOGIKA BACA SURAT, LATIN & UKURAN HURUF (A- / A+)
-    // ==========================================
     let showLatinState = true;
     let currentArabicSize = 1.75;
     let currentTextSize = 0.90;
     const audioEl = document.getElementById("surahAudioPlayer");
 
-    async function openSurah(key) {
+    function openSurah(key) {
       const cfg = surahConfig[key];
       if (!cfg) return;
 
       document.getElementById("readerSurahTitle").textContent = cfg.title;
       const listContainer = document.getElementById("ayahListContainer");
-      listContainer.innerHTML = `<div style="text-align:center; padding:30px; color:#64748B;">Memuat seluruh ayat...</div>`;
 
-      document.getElementById("homeView").classList.add("hidden");
-      document.getElementById("readerView").classList.remove("hidden");
-      window.scrollTo(0, 0);
+      const db = window.QURAN_OFFLINE_DB || {};
+      const ayahs = db[key];
 
-      try {
-        const response = await fetch(cfg.jsonFile);
-        const result = await response.json();
-        const ayahs = result.data ? result.data.ayat : result.ayat;
-
+      if (!ayahs || ayahs.length === 0) {
+        listContainer.innerHTML = `<div style="text-align:center; padding:24px; color:#DC2626;">Data ayat belum termuat. Silakan jalankan ulang build APK di GitHub Actions.</div>`;
+      } else {
         listContainer.innerHTML = ayahs.map(item => `
           <div class="ayah-item">
             <div class="ayah-arabic" style="font-size:${currentArabicSize}rem;">
@@ -664,9 +650,11 @@
             </div>
           </div>
         `).join("");
-      } catch (err) {
-        listContainer.innerHTML = `<div style="text-align:center; padding:24px; color:#DC2626;">Gagal memuat data ayat. Pastikan build GitHub Actions sudah selesai mengunduh <strong>${cfg.jsonFile}</strong>.</div>`;
       }
+
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("readerView").classList.remove("hidden");
+      window.scrollTo(0, 0);
 
       audioEl.pause();
       audioEl.src = cfg.audioSrc;
@@ -704,9 +692,6 @@
       });
     }
 
-    // ==========================================
-    // 3. PEMUTAR AUDIO MP3
-    // ==========================================
     function formatTime(sec) {
       if (isNaN(sec)) return "0:00";
       const m = Math.floor(sec / 60);
@@ -719,7 +704,7 @@
         audioEl.play().then(() => {
           document.getElementById("playPauseBtn").textContent = "⏸";
         }).catch(() => {
-          alert("Pastikan koneksi internet aktif untuk memutar audio MP3.");
+          alert("Pastikan koneksi internet aktif untuk memutar murottal MP3.");
         });
       } else {
         audioEl.pause();
@@ -748,9 +733,6 @@
       }
     }
 
-    // ==========================================
-    // 4. MODAL PENGEMBANG, BAGIKAN & HOOK ADMOB / AMAZON
-    // ==========================================
     function openDevModal() {
       document.getElementById("devModal").classList.remove("hidden");
     }
@@ -810,4 +792,3 @@
   </script>
 </body>
 </html>
-
