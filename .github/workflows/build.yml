@@ -1,0 +1,108 @@
+name: Build Signed Release APK - Yasin & Al Kahfi
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+env:
+  APP_NAME: "Yasin-Al-Kahfi-MP3-Offline"
+  ADMOB_APP_ID: "ca-app-pub-3940256099942544~3347511713"
+  KEYSTORE_PASS: "AmandaStudio2026"
+  KEY_ALIAS: "amandakey"
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Pastikan Folder www/index.html Tersedia
+        run: |
+          mkdir -p www
+          if [ ! -f "www/index.html" ] && [ -f "index.html" ]; then
+            cp index.html www/index.html
+          fi
+
+      - name: Install Dependencies & Tambah Platform Android
+        run: |
+          npm install
+          npx cap add android
+
+      - name: Generate Icon & Splash Screen
+        run: |
+          if [ -f "assets/icon.png" ] && [ -f "assets/splash.png" ]; then
+            npx capacitor-assets generate --android
+          fi
+
+      - name: Konfigurasi Target SDK 35, Izin Internet & AdMob App ID
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          VARS="android/variables.gradle"
+
+          sed -i 's/targetSdkVersion = [0-9]*/targetSdkVersion = 35/g' "$VARS"
+          sed -i 's/compileSdkVersion = [0-9]*/compileSdkVersion = 35/g' "$VARS"
+
+          PERMISSIONS='<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />\n    <uses-permission android:name="android.permission.WAKE_LOCK" />'
+          sed -i "s|<application|${PERMISSIONS}\n    <application|" "$MANIFEST"
+
+          sed -i "s|</application>|    <meta-data android:name=\"com.google.android.gms.ads.APPLICATION_ID\" android:value=\"$ADMOB_APP_ID\"/>\n    </application>|" "$MANIFEST"
+
+      - name: Sinkronisasi Proyek Capacitor
+        run: npx cap sync android
+
+      - name: Build Unsigned Release APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease
+
+      - name: Buat Keystore & Tanda Tangani APK (Zipalign + Apksigner)
+        run: |
+          BUILD_TOOLS=$(find "$ANDROID_HOME/build-tools" -maxdepth 1 -mindepth 1 | sort -V | tail -n 1)
+          UNSIGNED_APK="android/app/build/outputs/apk/release/app-release-unsigned.apk"
+          ALIGNED_APK="android/app/build/outputs/apk/release/app-release-aligned.apk"
+          FINAL_APK="${APP_NAME}-signed.apk"
+
+          keytool -genkey -v \
+            -keystore release.keystore \
+            -alias "$KEY_ALIAS" \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -storepass "$KEYSTORE_PASS" \
+            -keypass "$KEYSTORE_PASS" \
+            -dname "CN=Amanda Studio Digital, OU=Mobile Dev, O=AmandaStudio, L=Bekasi, ST=Jawa Barat, C=ID"
+
+          "$BUILD_TOOLS/zipalign" -v -p 4 "$UNSIGNED_APK" "$ALIGNED_APK"
+
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks release.keystore \
+            --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass "pass:$KEYSTORE_PASS" \
+            --key-pass "pass:$KEYSTORE_PASS" \
+            --out "$FINAL_APK" \
+            "$ALIGNED_APK"
+
+          "$BUILD_TOOLS/apksigner" verify --verbose "$FINAL_APK"
+
+      - name: Upload Signed APK & Keystore sebagai Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Yasin-Al-Kahfi-Signed-Release
+          path: |
+            ${{ env.APP_NAME }}-signed.apk
+            release.keystore
