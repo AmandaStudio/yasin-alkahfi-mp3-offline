@@ -48,7 +48,7 @@ jobs:
           (async () => {
             const db = {};
             for (const s of surahs) {
-              const url = "https://alquran.cloud" + s.num + "/editions/quran-uthmani,en.transliteration,id.indonesian";
+            const url = ["https://", "api.alquran.cloud", "/v1/surah/", s.num, "/editions/quran-uthmani,en.transliteration,id.indonesian"].join("");
               const res = await fetch(url);
               const json = await res.json();
               if (json.code !== 200) throw new Error("Gagal unduh surah " + s.num);
