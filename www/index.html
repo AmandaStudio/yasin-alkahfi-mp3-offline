@@ -596,105 +596,83 @@
 
   <script>
     // ==========================================
-    // 1. DATABASE 5 SURAT PILIHAN (ARAB, LATIN, TERJEMAH & AUDIO MP3)
+    // 1. KONFIGURASI 5 SURAT PILIHAN (OTOMATIS DARI FOLDER www/data/)
     // ==========================================
-    // Catatan: Audio MP3 dapat menggunakan file lokal (audio/yasin.mp3) atau URL murottal resmi
-    const surahDatabase = {
+    const surahConfig = {
       yasin: {
         title: "SURAT YASIN (83)",
-        audioSrc: "https://quranicaudio.com",
-        ayahs: [
-          { n: 1, ar: "يٰسۤ ۚ", lat: "yā sīn", id: "Ya Sin." },
-          { n: 2, ar: "وَالْقُرْاٰنِ الْحَكِيْمِۙ", lat: "wal-qur'ānil-ḥakīm", id: "Demi Al-Qur'an yang penuh hikmah," },
-          { n: 3, ar: "اِنَّكَ لَمِنَ الْمُرْسَلِيْنَۙ", lat: "innaka laminal-mursalīn", id: "sungguh, engkau (Muhammad) adalah salah seorang dari rasul-rasul," },
-          { n: 4, ar: "عَلٰى صِرَاطٍ مُّسْتَقِيْمٍۗ", lat: "'alā ṣirāṭim mustaqīm", id: "(yang berada) di atas jalan yang lurus," },
-          { n: 5, ar: "تَنْزِيْلَ الْعَزِيْزِ الرَّحِيْمِۙ", lat: "tanzīlal-'azīzir-raḥīm", id: "(sebagai wahyu) yang diturunkan oleh (Allah) Yang Mahaperkasa, Maha Penyayang," },
-          { n: 6, ar: "لِتُنْذِرَ قَوْمًا مَّآ اُنْذِرَ اٰبَاۤؤُهُمْ فَهُمْ غٰفِلُوْنَ", lat: "litunżira qaumam mā unżira ābā'uhum fa hum gāfilūn", id: "agar engkau memberi peringatan kepada suatu kaum yang nenek moyangnya belum pernah diberi peringatan, karena itu mereka lalai." },
-          { n: 7, ar: "لَقَدْ حَقَّ الْقَوْلُ عَلٰىٓ اَكْثَرِهِمْ فَهُمْ لَا يُؤْمِنُوْنَ", lat: "laqad ḥaqqal-qaulu 'alā akṡarihim fa hum lā yu'minūn", id: "Sungguh, pasti berlaku perkataan (ketentuan Allah) terhadap kebanyakan mereka, karena mereka tidak beriman." },
-          { n: 8, ar: "اِنَّا جَعَلْنَا فِيْٓ اَعْنَاقِهِمْ اَغْلٰلًا فَهِيَ اِلَى الْاَذْقَانِ فَهُمْ مُّقْمَحُوْنَ", lat: "innā ja'alnā fī a'nāqihim aglālan fa hiya ilal-ażqāni fa hum muqmaḥūn", id: "Sungguh, Kami telah memasang belenggu di leher mereka, lalu tangan mereka (diangkat) ke dagu, karena itu mereka tertengadah." },
-          { n: 9, ar: "وَجَعَلْنَا مِنْۢ بَيْنِ اَيْدِيْهِمْ سَدًّا وَّمِنْ خَلْفِهِمْ سَدًّا فَاَغْشَيْنٰهُمْ فَهُمْ لَا يُبْصِرُوْنَ", lat: "wa ja'alnā mim baini aidīhim saddaw wa min khalfihim saddan fa agsyaināhum fa hum lā yubṣirūn", id: "Dan Kami jadikan di hadapan mereka sekat (dinding) dan di belakang mereka juga sekat, dan Kami tutup (mata) mereka sehingga mereka tidak dapat melihat." },
-          { n: 10, ar: "وَسَوَاۤءٌ عَلَيْهِمْ ءَاَنْذَرْتَهُمْ اَمْ لَمْ تُنْذِرْهُمْ لَا يُؤْمِنُوْنَ", lat: "wa sawā'un 'alaihim a anżartahum am lam tunżir-hum lā yu'minūn", id: "Dan sama saja bagi mereka, apakah engkau memberi peringatan kepada mereka atau engkau tidak memberi peringatan kepada mereka, mereka tidak akan beriman juga." }
-        ]
+        jsonFile: "data/yasin.json",
+        audioSrc: "https://quranicaudio.com"
       },
       waqiah: {
         title: "AL-WAQI'AH (96)",
-        audioSrc: "https://quranicaudio.com",
-        ayahs: [
-          { n: 1, ar: "اِذَا وَقَعَتِ الْوَاقِعَةُۙ", lat: "iżā waqa'atil-wāqi'ah", id: "Apabila terjadi hari Kiamat," },
-          { n: 2, ar: "لَيْسَ لِوَقْعَتِهَا كَاذِبَةٌ ۘ", lat: "laisa liwaq'atihā kāżibah", id: "terjadinya tidak dapat dustakan (disangkal)." },
-          { n: 3, ar: "خَافِضَةٌ رَّافِعَةٌ", lat: "khāfiḍatur rāfi'ah", id: "(Kejadian itu) merendahkan (satu golongan) dan meninggikan (golongan yang lain)." },
-          { n: 4, ar: "اِذَا رُجَّتِ الْاَرْضُ رَجًّاۙ", lat: "iżā rujjatil-arḍu rajjā", id: "Apabila bumi diguncangkan sedahsyat-dahsyatnya," },
-          { n: 5, ar: "وَّبُسَّتِ الْجِبَالُ بَسًّاۙ", lat: "wa bussatil-jibālu bassā", id: "dan gunung-gunung dihancurluluhkan sehancur-hancurnya," }
-        ]
+        jsonFile: "data/waqiah.json",
+        audioSrc: "https://quranicaudio.com"
       },
       rahman: {
         title: "AR-RAHMAN (78)",
-        audioSrc: "https://quranicaudio.com",
-        ayahs: [
-          { n: 1, ar: "اَلرَّحْمٰنُۙ", lat: "ar-raḥmān", id: "(Allah) Yang Maha Pengasih," },
-          { n: 2, ar: "عَلَّمَ الْقُرْاٰنَۗ", lat: "'allamal-qur'ān", id: "Yang telah mengajarkan Al-Qur'an." },
-          { n: 3, ar: "خَلَقَ الْاِنْسَانَۙ", lat: "khalaqal-insān", id: "Dia menciptakan manusia," },
-          { n: 4, ar: "عَلَّمَهُ الْبَيَانَ", lat: "'allamahul-bayān", id: "mengajarnya pandai berbicara." }
-        ]
+        jsonFile: "data/rahman.json",
+        audioSrc: "https://quranicaudio.com"
       },
       mulk: {
         title: "AL-MULK (30)",
-        audioSrc: "https://quranicaudio.com",
-        ayahs: [
-          { n: 1, ar: "تَبٰرَكَ الَّذِيْ بِيَدِهِ الْمُلْكُۖ وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيْرٌۙ", lat: "tabārakallażī biyadihil-mulku wa huwa 'alā kulli syai'ing qadīr", id: "Mahasuci Allah yang menguasai (segala) kerajaan, dan Dia Mahakuasa atas segala sesuatu." },
-          { n: 2, ar: "ۨالَّذِيْ خَلَقَ الْمَوْتَ وَالْحَيٰوةَ لِيَبْلُوَكُمْ اَيُّكُمْ اَحْسَنُ عَمَلًاۗ وَهُوَ الْعَزِيْزُ الْغَفُوْرُۙ", lat: "allażī khalaqal-mauta wal-ḥayāta liyabluwakum ayyukum aḥsanu 'amalā, wa huwal-'azīzul-gafūr", id: "Yang menciptakan mati dan hidup, untuk menguji kamu, siapa di antara kamu yang lebih baik amalnya. Dan Dia Mahaperkasa, Maha Pengampun." }
-        ]
+        jsonFile: "data/mulk.json",
+        audioSrc: "https://quranicaudio.com"
       },
       kahfi: {
         title: "SURAT AL-KAHFI (110)",
-        audioSrc: "https://quranicaudio.com",
-        ayahs: [
-          { n: 1, ar: "اَلْحَمْدُ لِلّٰهِ الَّذِيْٓ اَنْزَلَ عَلٰى عَبْدِهِ الْكِتٰبَ وَلَمْ يَجْعَلْ لَّهٗ عِوَجًا ۜ", lat: "al-ḥamdu lillāhillażī anzala 'alā 'abdihil-kitāba wa lam yaj'al lahū 'iwajā", id: "Segala puji bagi Allah yang telah menurunkan Kitab (Al-Qur'an) kepada hamba-Nya dan Dia tidak menjadikannya bengkok;" },
-          { n: 2, ar: "قَيِّمًا لِّيُنْذِرَ بَأْسًا شَدِيْدًا مِّنْ لَّدُنْهُ وَيُبَشِّرَ الْمُؤْمِنِيْنَ الَّذِيْنَ يَعْمَلُوْنَ الصّٰلِحٰتِ اَنَّ لَهُمْ اَجْرًا حَسَنًاۙ", lat: "qayyimal liyunżira ba'san syadīdam mil ladun-hu wa yubasysyiral-mu'minīnallażīna ya'malūnaṣ-ṣāliḥāti anna lahum ajran ḥasanā", id: "sebagai bimbingan yang lurus, untuk memperingatkan akan siksa yang sangat pedih dari sisi-Nya dan memberikan kabar gembira kepada orang-orang mukmin yang mengerjakan kebajikan bahwa mereka akan mendapat balasan yang baik," },
-          { n: 3, ar: "مَّاكِثِيْنَ فِيْهِ اَبَدًاۙ", lat: "mākiṡīna fīhi abadā", id: "mereka kekal di dalam-Nya untuk selama-lamanya." }
-        ]
+        jsonFile: "data/kahfi.json",
+        audioSrc: "https://quranicaudio.com"
       }
     };
 
     // ==========================================
-    // 2. LOGIKA NAVIGASI, LATIN & UKURAN HURUF (A- / A+)
+    // 2. LOGIKA BACA SURAT, LATIN & UKURAN HURUF (A- / A+)
     // ==========================================
     let showLatinState = true;
-    let currentArabicSize = 1.75; // rem
-    let currentTextSize = 0.90;   // rem
+    let currentArabicSize = 1.75;
+    let currentTextSize = 0.90;
     const audioEl = document.getElementById("surahAudioPlayer");
 
-    function openSurah(key) {
-      const data = surahDatabase[key];
-      if (!data) return;
+    async function openSurah(key) {
+      const cfg = surahConfig[key];
+      if (!cfg) return;
 
-      document.getElementById("readerSurahTitle").textContent = data.title;
+      document.getElementById("readerSurahTitle").textContent = cfg.title;
       const listContainer = document.getElementById("ayahListContainer");
-
-      listContainer.innerHTML = data.ayahs.map(item => `
-        <div class="ayah-item">
-          <div class="ayah-arabic" style="font-size:${currentArabicSize}rem;">
-            ${item.ar} <span class="ayah-num-ornament">${item.n}</span>
-          </div>
-          <div class="ayah-latin ${showLatinState ? '' : 'hidden'}" style="font-size:${currentTextSize}rem;">
-            ${item.n}. ${item.lat}
-          </div>
-          <div class="ayah-trans" style="font-size:${currentTextSize}rem;">
-            ${item.n}. ${item.id}
-          </div>
-        </div>
-      `).join("");
-
-      // Reset & muat audio MP3 surat
-      audioEl.pause();
-      audioEl.src = data.audioSrc;
-      document.getElementById("playPauseBtn").textContent = "▶";
-      document.getElementById("audioTimeLabel").textContent = "0:00 / 0:00";
-      document.getElementById("audioSeekSlider").value = 0;
+      listContainer.innerHTML = `<div style="text-align:center; padding:30px; color:#64748B;">Memuat seluruh ayat...</div>`;
 
       document.getElementById("homeView").classList.add("hidden");
       document.getElementById("readerView").classList.remove("hidden");
       window.scrollTo(0, 0);
+
+      try {
+        const response = await fetch(cfg.jsonFile);
+        const result = await response.json();
+        const ayahs = result.data ? result.data.ayat : result.ayat;
+
+        listContainer.innerHTML = ayahs.map(item => `
+          <div class="ayah-item">
+            <div class="ayah-arabic" style="font-size:${currentArabicSize}rem;">
+              ${item.teksArab} <span class="ayah-num-ornament">${item.nomorAyat}</span>
+            </div>
+            <div class="ayah-latin ${showLatinState ? '' : 'hidden'}" style="font-size:${currentTextSize}rem;">
+              ${item.nomorAyat}. ${item.teksLatin}
+            </div>
+            <div class="ayah-trans" style="font-size:${currentTextSize}rem;">
+              ${item.nomorAyat}. ${item.teksIndonesia}
+            </div>
+          </div>
+        `).join("");
+      } catch (err) {
+        listContainer.innerHTML = `<div style="text-align:center; padding:24px; color:#DC2626;">Gagal memuat data ayat. Pastikan build GitHub Actions sudah selesai mengunduh <strong>${cfg.jsonFile}</strong>.</div>`;
+      }
+
+      audioEl.pause();
+      audioEl.src = cfg.audioSrc;
+      document.getElementById("playPauseBtn").textContent = "▶";
+      document.getElementById("audioTimeLabel").textContent = "0:00 / 0:00";
+      document.getElementById("audioSeekSlider").value = 0;
     }
 
     function goHome() {
@@ -702,7 +680,7 @@
       document.getElementById("playPauseBtn").textContent = "▶";
       document.getElementById("readerView").classList.add("hidden");
       document.getElementById("homeView").classList.remove("hidden");
-      triggerInterstitialAd(); // Pemicu alami Interstitial AdMob/Amazon saat kembali ke beranda
+      triggerInterstitialAd();
     }
 
     function toggleLatin(show) {
@@ -741,7 +719,7 @@
         audioEl.play().then(() => {
           document.getElementById("playPauseBtn").textContent = "⏸";
         }).catch(() => {
-          alert("Pastikan koneksi internet aktif untuk streaming MP3, atau simpan file MP3 ke folder www/audio/.");
+          alert("Pastikan koneksi internet aktif untuk memutar audio MP3.");
         });
       } else {
         audioEl.pause();
@@ -832,3 +810,4 @@
   </script>
 </body>
 </html>
+
