@@ -30,14 +30,13 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-           - name: Siapkan Folder www & Bangun Database Ayat Offline (Arab, Latin & Indo)
+      - name: Siapkan Folder www dan Unduh Ayat Lengkap
         run: |
           mkdir -p www/data
           if [ ! -f "www/index.html" ] && [ -f "index.html" ]; then
             cp index.html www/index.html
           fi
-
-          node -e '
+          cat << 'EOF' > fetch_quran.js
           const fs = require("fs");
           const surahs = [
             { key: "yasin", num: 36 },
@@ -66,21 +65,22 @@ jobs:
             }
             fs.writeFileSync("www/data/quran_offline.js", "window.QURAN_OFFLINE_DB = " + JSON.stringify(db) + ";");
           })();
-          '
+          EOF
+          node fetch_quran.js
+          rm fetch_quran.js
 
-
-      - name: Install Dependencies & Tambah Platform Android
+      - name: Install Dependencies dan Tambah Platform Android
         run: |
           npm install
           npx cap add android
 
-      - name: Generate Icon & Splash Screen
+      - name: Generate Icon dan Splash Screen
         run: |
           if [ -f "assets/icon.png" ] && [ -f "assets/splash.png" ]; then
             npx capacitor-assets generate --android
           fi
 
-      - name: Konfigurasi Target SDK 35, Izin Internet & AdMob App ID
+      - name: Konfigurasi Target SDK 35 dan AdMob App ID
         run: |
           MANIFEST="android/app/src/main/AndroidManifest.xml"
           VARS="android/variables.gradle"
@@ -102,7 +102,7 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleRelease
 
-      - name: Buat Keystore & Tanda Tangani APK (Zipalign + Apksigner)
+      - name: Buat Keystore dan Tanda Tangani APK
         run: |
           BUILD_TOOLS=$(find "$ANDROID_HOME/build-tools" -maxdepth 1 -mindepth 1 | sort -V | tail -n 1)
           UNSIGNED_APK="android/app/build/outputs/apk/release/app-release-unsigned.apk"
@@ -131,7 +131,7 @@ jobs:
 
           "$BUILD_TOOLS/apksigner" verify --verbose "$FINAL_APK"
 
-      - name: Upload Signed APK & Keystore sebagai Artifact
+      - name: Upload Signed APK dan Keystore
         uses: actions/upload-artifact@v4
         with:
           name: Yasin-Al-Kahfi-Signed-Release
