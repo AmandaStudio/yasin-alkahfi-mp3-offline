@@ -30,7 +30,7 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Siapkan Folder www & Bangun Database Ayat Offline (Arab, Latin & Indo)
+           - name: Siapkan Folder www & Bangun Database Ayat Offline (Arab, Latin & Indo)
         run: |
           mkdir -p www/data
           if [ ! -f "www/index.html" ] && [ -f "index.html" ]; then
@@ -49,7 +49,8 @@ jobs:
           (async () => {
             const db = {};
             for (const s of surahs) {
-              const res = await fetch(`https://alquran.cloud{s.num}/editions/quran-uthmani,en.transliteration,id.indonesian`);
+              const url = "https://alquran.cloud" + s.num + "/editions/quran-uthmani,en.transliteration,id.indonesian";
+              const res = await fetch(url);
               const json = await res.json();
               if (json.code !== 200) throw new Error("Gagal unduh surah " + s.num);
               const arList = json.data[0].ayahs;
@@ -61,11 +62,12 @@ jobs:
                 teksLatin: latList[i].text,
                 teksIndonesia: idList[i].text
               }));
-              console.log(`Berhasil memuat ${s.key}: ${db[s.key].length} ayat`);
+              console.log("Berhasil memuat " + s.key + ": " + db[s.key].length + " ayat");
             }
             fs.writeFileSync("www/data/quran_offline.js", "window.QURAN_OFFLINE_DB = " + JSON.stringify(db) + ";");
           })();
           '
+
 
       - name: Install Dependencies & Tambah Platform Android
         run: |
