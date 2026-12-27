@@ -30,12 +30,17 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Pastikan Folder www/index.html Tersedia
+      - name: Siapkan Folder www & Unduh Ayat Lengkap Otomatis
         run: |
-          mkdir -p www
+          mkdir -p www/data
           if [ ! -f "www/index.html" ] && [ -f "index.html" ]; then
             cp index.html www/index.html
           fi
+          curl -s "https://equran.id" -o www/data/yasin.json
+          curl -s "https://equran.id" -o www/data/kahfi.json
+          curl -s "https://equran.id" -o www/data/waqiah.json
+          curl -s "https://equran.id" -o www/data/rahman.json
+          curl -s "https://equran.id" -o www/data/mulk.json
 
       - name: Install Dependencies & Tambah Platform Android
         run: |
