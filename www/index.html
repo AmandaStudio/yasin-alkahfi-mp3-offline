@@ -446,6 +446,40 @@
     }
 
     .hidden { display: none !important; }
+
+        /* Efek Gradasi Warna Percetakan & Animasi Kilau untuk Kredit Pengembang */
+    .dev-shimmer-footer {
+      text-align: center;
+      padding: 14px 10px 10px;
+      margin-top: 6px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      background: linear-gradient(
+        90deg,
+        #00AEEF 0%,
+        #EC008C 25%,
+        #EAB308 45%,
+        #FFFFFF 52%,
+        #1A1A1A 65%,
+        #00AEEF 100%
+      );
+      background-size: 250% auto;
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: devShimmerFlow 3.5s linear infinite;
+    }
+
+    @keyframes devShimmerFlow {
+      0% {
+        background-position: 200% center;
+      }
+      100% {
+        background-position: -200% center;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -522,12 +556,18 @@
           <div style="font-size:0.74rem; line-height:1.5;">
             🎧 MP3 + Terjemah<br />
             📖 Full Offline
-          </div>
+                   </div>
           <span class="btn-baca-white">BACA</span>
         </div>
       </div>
+
+      <!-- Kredit Pengembang Gradasi & Efek Kilau -->
+      <div class="dev-shimmer-footer">
+        Aplikasi ini dikembangkan oleh : AmandaStudio
+      </div>
     </div>
   </div>
+
 
   <!-- ==========================================
        HALAMAN 2: BACA SURAT (PERSIS GAMBAR 1 & 3)
