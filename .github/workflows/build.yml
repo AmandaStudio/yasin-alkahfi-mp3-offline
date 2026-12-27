@@ -30,17 +30,42 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Siapkan Folder www & Unduh Ayat Lengkap Otomatis
+      - name: Siapkan Folder www & Bangun Database Ayat Offline (Arab, Latin & Indo)
         run: |
           mkdir -p www/data
           if [ ! -f "www/index.html" ] && [ -f "index.html" ]; then
             cp index.html www/index.html
           fi
-          curl -s "https://equran.id" -o www/data/yasin.json
-          curl -s "https://equran.id" -o www/data/kahfi.json
-          curl -s "https://equran.id" -o www/data/waqiah.json
-          curl -s "https://equran.id" -o www/data/rahman.json
-          curl -s "https://equran.id" -o www/data/mulk.json
+
+          node -e '
+          const fs = require("fs");
+          const surahs = [
+            { key: "yasin", num: 36 },
+            { key: "kahfi", num: 18 },
+            { key: "waqiah", num: 56 },
+            { key: "rahman", num: 55 },
+            { key: "mulk", num: 67 }
+          ];
+          (async () => {
+            const db = {};
+            for (const s of surahs) {
+              const res = await fetch(`https://alquran.cloud{s.num}/editions/quran-uthmani,en.transliteration,id.indonesian`);
+              const json = await res.json();
+              if (json.code !== 200) throw new Error("Gagal unduh surah " + s.num);
+              const arList = json.data[0].ayahs;
+              const latList = json.data[1].ayahs;
+              const idList = json.data[2].ayahs;
+              db[s.key] = arList.map((a, i) => ({
+                nomorAyat: a.numberInSurah,
+                teksArab: a.text,
+                teksLatin: latList[i].text,
+                teksIndonesia: idList[i].text
+              }));
+              console.log(`Berhasil memuat ${s.key}: ${db[s.key].length} ayat`);
+            }
+            fs.writeFileSync("www/data/quran_offline.js", "window.QURAN_OFFLINE_DB = " + JSON.stringify(db) + ";");
+          })();
+          '
 
       - name: Install Dependencies & Tambah Platform Android
         run: |
