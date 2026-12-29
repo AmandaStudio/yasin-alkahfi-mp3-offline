@@ -5,6 +5,163 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Yasin & Al Kahfi Offline</title>
   <style>
+
+/* Mengimpor font bernuansa Arabic / Islami */
+@import url('https://googleapis.com');
+
+/* Penyesuaian Header Utama agar Rata Tengah & Bergaya Arabic */
+/* Header Utama Nuansa Hijau Emas & Ornamen Masjid Ramadhan */
+.top-bar-centered {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px 16px 20px 16px;
+  margin-bottom: 10px;
+  border-radius: 18px;
+  /* Gradasi Hijau Zamrud Khas Ramadhan */
+  background: linear-gradient(135deg, #042f2e 0%, #065f46 50%, #047857 100%);
+  /* Bingkai & Bayangan Aksen Emas */
+  border: 2px solid #d4af37;
+  box-shadow: 0 8px 20px rgba(6, 78, 59, 0.25), inset 0 0 18px rgba(212, 175, 55, 0.25);
+}
+
+/* Pola Geometris Halus di Latar Belakang */
+.top-bar-centered::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(253, 224, 71, 0.12) 1px, transparent 1px);
+  background-size: 16px 16px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Siluet Ornamen Masjid & Lentera di Bagian Bawah Header */
+.ramadhan-ornament-bg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.24;
+}
+
+.header-arabic-center {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.header-arabic-center .app-title {
+  font-family: 'Reem Kufi', 'Amiri', serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0 0 6px 0;
+  text-align: center;
+  /* Warna Teks Emas Mewah */
+  color: #fde68a;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.header-arabic-center .app-subtitle {
+  font-family: 'Amiri', serif;
+  font-size: 1.05rem;
+  margin: 0;
+  text-align: center;
+  line-height: 1.45;
+  color: #ecfdf5;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+/* Tombol Ikon Pengembang & Bagikan dengan Aksen Emas */
+.header-action-buttons {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.header-action-buttons .icon-btn {
+  background: rgba(212, 175, 55, 0.18);
+  border: 1px solid #facc15;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.header-action-buttons .icon-btn:hover {
+  background: rgba(250, 204, 21, 0.35);
+  transform: scale(1.08);
+}
+
+/* Styling Kotak Pengaturan Jam Sahur & Upload MP3 */
+.custom-alarm-box {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 12px;
+  text-align: left;
+}
+
+.custom-alarm-group {
+  margin-bottom: 12px;
+}
+
+.custom-alarm-group:last-child {
+  margin-bottom: 0;
+}
+
+.custom-alarm-group label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+}
+
+.custom-alarm-group input[type="time"],
+.custom-alarm-group input[type="file"] {
+  width: 100%;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 0.9rem;
+  box-sizing: border-box;
+}
+
+.btn-audio-ctrl {
+  margin-top: 6px;
+  margin-right: 6px;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #fff;
+}
+
+.btn-test { background: #10b981; }
+.btn-reset { background: #ef4444; }
+
+
     :root {
       --primary: #0F764A;
       --primary-dark: #095232;
@@ -499,6 +656,68 @@
       padding-bottom: 10px;
     }
     .modal-body p { font-size: 13px; line-height: 1.6; margin-bottom: 10px; color: #374151; }
+/* =========================================================
+   ORNAMEN BINGKAI EMAS ELEGAN UNTUK SEMUA KOTAK ISI MENU
+   ========================================================= */
+
+/* 1. Bingkai Emas pada Header Halaman Dalam (Judul Surat & Jadwal) */
+#readerView > div:first-child,
+#prayerView > div:first-child,
+.reader-header,
+.top-bar {
+  border-bottom: 2px solid #d4af37 !important;
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.25) !important;
+  background: linear-gradient(135deg, #064e3b 0%, #065f46 100%) !important;
+}
+
+/* 2. Bingkai Emas + Ornamen Sudut pada Kartu Bismillah, Kotak Ayat, & Kotak Jadwal */
+.bismillah-box,
+.bismillah-card,
+.ayah-card,
+.ayat-card,
+.verse-card,
+.prayer-card,
+.jadwal-card,
+.custom-alarm-box,
+.card {
+  position: relative;
+  border: 1.5px solid #d4af37 !important;
+  border-radius: 16px !important;
+  box-shadow: 
+    0 4px 12px rgba(6, 78, 59, 0.06),
+    inset 0 0 0 3px rgba(255, 255, 255, 0.85),
+    inset 0 0 0 4px rgba(212, 175, 55, 0.35) !important;
+  /* Ornamen Sudut Emas Bergaya Islami (100% Offline SVG) */
+  background-image: 
+    url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M2 2h12v2H4v10H2V2zm4 4h6v1.5H7.5V12H6V6z' fill='%23d4af37' fill-opacity='0.65'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M22 22H10v-2h10V10h2v12zm-4-4h-6v-1.5h4.5V12H18v6z' fill='%23d4af37' fill-opacity='0.65'/%3E%3C/svg%3E") !important;
+  background-position: top 4px left 4px, bottom 4px right 4px !important;
+  background-repeat: no-repeat !important;
+}
+
+/* 3. Bingkai Emas Khusus Kartu Bismillah (Sentuhan Hijau Lembut & Emas) */
+.bismillah-box,
+.bismillah-card {
+  background-color: #ecfdf5 !important;
+  border: 2px solid #c59b27 !important;
+}
+
+/* 4. Bingkai Emas pada Bar Pemutar Audio di Bagian Bawah */
+.audio-player,
+.audio-bar,
+.player-bar,
+#audioPlayerBar {
+  border-top: 2px solid #d4af37 !important;
+  box-shadow: 0 -4px 14px rgba(212, 175, 55, 0.22) !important;
+}
+
+/* 5. Bingkai Emas pada Kartu Menu di Halaman Beranda (Home) */
+.menu-card,
+.surah-card {
+  border: 1.5px solid #facc15 !important;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12), inset 0 0 10px rgba(253, 224, 71, 0.25) !important;
+}
+
   </style>
 </head>
 <body>
@@ -512,32 +731,58 @@
     <button class="btn-stop-alarm" onclick="stopAllAlarmAudio()">MATIKAN</button>
   </div>
 
-  <!-- HOME VIEW -->
-  <div id="homeView">
-    <div class="topbar">
-      <h1>Yasin & Al Kahfi Offline</h1>
-      <div style="display:flex; gap:8px;">
-        <button class="icon-btn" onclick="openDevModal()" title="Info Pengembang">👨‍💻</button>
-        <button class="icon-btn" onclick="shareApp()" title="Bagikan Aplikasi">🔗</button>
-      </div>
+<!-- HOME VIEW -->
+<div id="homeView">
+  <div class="top-bar-centered">
+    <!-- Ornamen SVG Masjid, Bulan Sabit & Lentera Ramadhan (100% Offline) -->
+    <svg class="ramadhan-ornament-bg" viewBox="0 0 600 180" preserveAspectRatio="xMidYMax slice" xmlns="http://w3.org">
+      <!-- Lentera Kiri -->
+      <line x1="55" y1="0" x2="55" y2="32" stroke="#facc15" stroke-width="2"/>
+      <polygon points="45,32 65,32 70,48 55,62 40,48" fill="#facc15"/>
+      <circle cx="55" cy="46" r="4" fill="#064e3b"/>
+
+      <!-- Lentera Kanan & Bulan Sabit -->
+      <line x1="545" y1="0" x2="545" y2="28" stroke="#facc15" stroke-width="2"/>
+      <polygon points="536,28 554,28 558,42 545,54 532,42" fill="#facc15"/>
+      <path d="M510 22 A14 14 0 1 0 524 38 A11 11 0 1 1 510 22 Z" fill="#fde047"/>
+      <polygon points="495,24 497,29 502,29 498,32 499,37 495,34 491,37 492,32 488,29 493,29" fill="#fde047"/>
+
+      <!-- Siluet Kubah & Menara Masjid -->
+      <g fill="#facc15">
+        <!-- Menara Kiri -->
+        <rect x="85" y="75" width="14" height="105"/>
+        <path d="M83 75 Q92 52 101 75 Z"/>
+        <rect x="91" y="45" width="2" height="10"/>
+        <!-- Kubah Samping Kiri -->
+        <path d="M130 140 Q165 95 200 140 Z"/>
+        <rect x="130" y="140" width="70" height="40"/>
+        <!-- Kubah Utama Tengah -->
+        <path d="M220 135 Q300 50 380 135 Z"/>
+        <rect x="220" y="135" width="160" height="45"/>
+        <rect x="299" y="40" width="2" height="16"/>
+        <circle cx="300" cy="38" r="3"/>
+        <!-- Kubah Samping Kanan -->
+        <path d="M400 140 Q435 95 470 140 Z"/>
+        <rect x="400" y="140" width="70" height="40"/>
+        <!-- Menara Kanan -->
+        <rect x="501" y="75" width="14" height="105"/>
+        <path d="M499 75 Q508 52 517 75 Z"/>
+        <rect x="507" y="45" width="2" height="10"/>
+      </g>
+    </svg>
+
+    <div class="header-arabic-center">
+      <h1 class="app-title">Al-Qur'an Pilihan &amp; Jadwal Ibadah</h1>
+      <p class="app-subtitle">
+        📖 5 Surat Pilihan (MP3 &amp; Terjemah) • 🕌 Jadwal Sholat, Adzan, Beduk &amp; Sahur
+      </p>
     </div>
 
-    <div class="hero">
-      <div class="hero-badge">📖 Full Offline • MP3 + Terjemah Lengkap</div>
-      <h2>Yasin & Al Kahfi Offline</h2>
-      <p>Dilengkapi teks Arab jelas, transliterasi Latin, terjemahan Indonesia, murottal audio, serta pengingat adzan & sahur.</p>
-      <div class="hero-list">
-        📚 <b>Berisi 5 Surat Pilihan & Pengingat Ibadah:</b><br/>
-        • Yasin • Al Waqiah • Ar Rahman • Al Mulk • Al Kahfi<br/>
-        • Jadwal Sholat, Adzan, Beduk Maghrib & Alarm Sahur
-      </div>
+    <div class="header-action-buttons">
+      <button class="icon-btn" onclick="openDevModal()" title="Info Pengembang">👨‍💻</button>
+      <button class="icon-btn" onclick="shareApp()" title="Bagikan Aplikasi">🔗</button>
     </div>
-
-    <!-- JUDUL RATA TENGAH -->
-    <div class="section-header-centered">
-      <h3>SURAT PILIHAN</h3>
-      <span id="cacheStatusBadge" class="status-pill">Memeriksa data...</span>
-    </div>
+  </div>
 
     <!-- 5 KARTU SURAT + 1 KARTU PENGINGAT WAKTU SHOLAT & SAHUR -->
     <div class="surah-grid">
@@ -623,6 +868,34 @@
       <div class="alarm-master-card">
         <div>
           <div style="font-size:14px; font-weight:700; color:#095232;">🔔 Aktifkan Suara Pengingat Otomatis</div>
+<div class="custom-alarm-box">
+  <!-- Setting Jam Sahur Sendiri -->
+  <div class="custom-alarm-group">
+    <label for="inputJamSahur">⏰ Atur Jam Pengingat Sahur:</label>
+    <input type="time" id="inputJamSahur" value="03:30" />
+  </div>
+
+  <!-- Upload Suara MP3 Sahur -->
+  <div class="custom-alarm-group">
+    <label for="uploadMp3Sahur">🎵 Upload MP3 Sahur Sendiri (Opsional):</label>
+    <input type="file" id="uploadMp3Sahur" accept="audio/mp3,audio/*" />
+    <button type="button" class="btn-audio-ctrl btn-test" onclick="tesSuaraKustom('sahur')">▶ Tes Suara</button>
+    <button type="button" class="btn-audio-ctrl btn-reset" onclick="hapusSuaraKustom('sahur')">↺ Default</button>
+  </div>
+
+  <!-- Upload Suara MP3 Beduk Maghrib -->
+  <div class="custom-alarm-group">
+    <label for="uploadMp3Beduk">🥁 Upload MP3 Beduk Maghrib Sendiri (Opsional):</label>
+    <input type="file" id="uploadMp3Beduk" accept="audio/mp3,audio/*" />
+    <button type="button" class="btn-audio-ctrl btn-test" onclick="tesSuaraKustom('beduk')">▶ Tes Suara</button>
+    <button type="button" class="btn-audio-ctrl btn-reset" onclick="hapusSuaraKustom('beduk')">↺ Default</button>
+  </div>
+</div>
+
+<!-- Pemutar Audio Kustom -->
+<audio id="playerSahurKustom" preload="auto"></audio>
+<audio id="playerBedukKustom" preload="auto"></audio>
+
           <div style="font-size:11.5px; color:#4B5563; margin-top:2px;">
             Adzan 5 waktu, <b>Beduk + Adzan Maghrib</b>, serta <b>Teriakan Sahur</b> pukul 03:30.
           </div>
@@ -1197,5 +1470,96 @@
       setInterval(updateLiveClockAndAlarm, 1000);
     });
   </script>
+<script>
+  const inputJamSahur = document.getElementById('inputJamSahur');
+  const uploadMp3Sahur = document.getElementById('uploadMp3Sahur');
+  const uploadMp3Beduk = document.getElementById('uploadMp3Beduk');
+  const playerSahurKustom = document.getElementById('playerSahurKustom');
+  const playerBedukKustom = document.getElementById('playerBedukKustom');
+
+  // 1. Muat pengaturan saat halaman dibuka
+  window.addEventListener('DOMContentLoaded', () => {
+    const savedTime = localStorage.getItem('settingJamSahur');
+    if (savedTime) inputJamSahur.value = savedTime;
+
+    const savedSahurMp3 = localStorage.getItem('mp3SahurKustom');
+    if (savedSahurMp3) playerSahurKustom.src = savedSahurMp3;
+
+    const savedBedukMp3 = localStorage.getItem('mp3BedukKustom');
+    if (savedBedukMp3) playerBedukKustom.src = savedBedukMp3;
+  });
+
+  // 2. Simpan perubahan jam sahur
+  inputJamSahur.addEventListener('change', (e) => {
+    localStorage.setItem('settingJamSahur', e.target.value);
+    alert('Jadwal pengingat sahur disimpan ke pukul ' + e.target.value);
+  });
+
+  // 3. Simpan file MP3 yang diunggah
+  function prosesUploadMp3(fileInput, storageKey, audioEl) {
+    const file = fileInput.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      try {
+        localStorage.setItem(storageKey, e.target.result);
+        audioEl.src = e.target.result;
+        alert('File MP3 "' + file.name + '" berhasil disimpan!');
+      } catch (err) {
+        audioEl.src = URL.createObjectURL(file);
+        alert('File MP3 terlalu besar untuk memori permanen, aktif selama aplikasi tidak ditutup.');
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  uploadMp3Sahur.addEventListener('change', function () {
+    prosesUploadMp3(this, 'mp3SahurKustom', playerSahurKustom);
+  });
+
+  uploadMp3Beduk.addEventListener('change', function () {
+    prosesUploadMp3(this, 'mp3BedukKustom', playerBedukKustom);
+  });
+
+  // 4. Tes & Reset Suara
+  function tesSuaraKustom(tipe) {
+    const player = tipe === 'sahur' ? playerSahurKustom : playerBedukKustom;
+    if (player.src) {
+      player.currentTime = 0;
+      player.play();
+    } else {
+      alert('Belum ada file MP3 ' + tipe + ' yang diunggah. Sistem akan memakai suara bawaan.');
+    }
+  }
+
+  function hapusSuaraKustom(tipe) {
+    if (tipe === 'sahur') {
+      localStorage.removeItem('mp3SahurKustom');
+      playerSahurKustom.removeAttribute('src');
+      uploadMp3Sahur.value = '';
+    } else {
+      localStorage.removeItem('mp3BedukKustom');
+      playerBedukKustom.removeAttribute('src');
+      uploadMp3Beduk.value = '';
+    }
+    alert('Suara ' + tipe + ' dikembalikan ke bawaan aplikasi.');
+  }
+
+  // 5. Pemicu Otomatis Alarm Sahur sesuai jam settingan
+  setInterval(() => {
+    const now = new Date();
+    const jamMenit = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    const detik = now.getSeconds();
+    const targetSahur = inputJamSahur.value || '03:30';
+
+    if (jamMenit === targetSahur && detik === 0) {
+      if (playerSahurKustom.src) {
+        playerSahurKustom.play();
+      }
+    }
+  }, 1000);
+</script>
+
 </body>
 </html>
